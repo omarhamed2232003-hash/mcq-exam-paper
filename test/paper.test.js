@@ -90,3 +90,20 @@ test('the key can be left off', () => {
   const html = renderPaper(paper, { showKey: false });
   assert.ok(!html.includes('مفتاح الإجابة'));
 });
+
+test('a cover page and two columns are opt-in and escaped', () => {
+  const paper = buildPaper(bank, { count: 4, seed: 'cover' });
+  const plain = renderPaper(paper, { title: 'اختبار' });
+  assert.ok(!plain.includes('class="cover'));
+  assert.match(plain, /<body class="one-column">/);
+
+  const fancy = renderPaper(paper, { title: 'اختبار <الفيزياء>', columns: 2, cover: true });
+  assert.ok(fancy.includes('class="cover'));
+  assert.match(fancy, /<body class="two-columns">/);
+  assert.ok(fancy.includes('الاسم:'), 'the cover carries the student fields');
+  assert.ok(fancy.includes('&lt;الفيزياء&gt;'), 'the cover title is escaped too');
+});
+
+test('a filter that matches nothing fails loudly', () => {
+  assert.throws(() => buildPaper(bank, { count: 5, filters: { subjects: ['فيزياء'] } }), /no questions match/);
+});

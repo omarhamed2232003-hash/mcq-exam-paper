@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { buildPaper } from '../src/paper.js';
 import { renderPaper } from '../src/html.js';
 
-const usage = 'usage: mcq-exam-paper <bank.json> --out paper.html [--count 20] [--seed text] [--subject physics] [--title "..."] [--no-key]';
+const usage = 'usage: mcq-exam-paper <bank.json> --out paper.html [--count 20] [--seed text] [--subject physics] [--title "..."] [--columns 2] [--cover] [--no-key]';
 
 const [, , file, ...rest] = process.argv;
 if (!file || file.startsWith('--')) {
@@ -31,16 +31,24 @@ try {
   process.exit(2);
 }
 
-const paper = buildPaper(bank, {
-  count: count === undefined ? 20 : Number(count),
-  seed: value('--seed') ?? 'paper-seed',
-  filters: value('--subject') ? { subjects: value('--subject') } : {},
-});
+let paper;
+try {
+  paper = buildPaper(bank, {
+    count: count === undefined ? 20 : Number(count),
+    seed: value('--seed') ?? 'paper-seed',
+    filters: value('--subject') ? { subjects: value('--subject') } : {},
+  });
+} catch (error) {
+  console.error(`cannot build the paper: ${error.message}`);
+  process.exit(1);
+}
 
 const html = renderPaper(paper, {
   title: value('--title') ?? 'ورقة أسئلة',
   subject: value('--subject') ?? '',
   showKey: !rest.includes('--no-key'),
+  columns: Number(value('--columns') ?? 1) === 2 ? 2 : 1,
+  cover: rest.includes('--cover'),
 });
 
 writeFileSync(out, html);

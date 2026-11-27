@@ -41,6 +41,9 @@ export function buildPaper(bank, config = {}) {
 
   const { count = 20, seed = 'paper-seed', filters = {}, shuffleOptions = true } = config;
   const pool = filterQuestions(bank.questions, filters);
+  if (pool.length === 0) {
+    throw new Error('no questions match these filters');
+  }
   const rng = createRng(seed);
   const wanted = Math.max(0, Math.min(Number(count) || 0, pool.length));
   const chosen = rng.shuffle(pool).slice(0, wanted);

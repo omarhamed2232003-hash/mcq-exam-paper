@@ -18,6 +18,9 @@ export function renderPaper(paper, options = {}) {
     subject = '',
     showKey = true,
     keyOnNewPage = true,
+    columns = 1,
+    cover = false,
+    instructions = 'أجب عن جميع الأسئلة. اختر الإجابة الصحيحة، وللأسئلة التي يظهر بجانبها (اختر كل ما ينطبق) اختر كل الإجابات الصحيحة.',
   } = options;
 
   const questionBlocks = paper.questions.map((question) => {
@@ -32,6 +35,19 @@ ${options}
   }).join('\n');
 
   const keyRows = paper.questions.map((question) => `      <tr><td>${question.number}</td><td>${question.correct.map((index) => LETTERS[index] ?? index + 1).join('، ')}</td><td class="id">${escapeHtml(question.id)}</td></tr>`).join('\n');
+
+  const coverBlock = cover ? `  <section class="cover new-page">
+    <h1>${escapeHtml(title)}</h1>
+    ${subject ? `<p class="subject">${escapeHtml(subject)}</p>` : ''}
+    <p class="instructions">${escapeHtml(instructions)}</p>
+    <ul class="fields">
+      <li>الاسم: ..............................................</li>
+      <li>الصف: ..............................................</li>
+      <li>التاريخ: ..............................................</li>
+      <li>عدد الأسئلة: ${paper.questions.length}</li>
+    </ul>
+  </section>
+` : '';
 
   const key = showKey ? `
   <section class="key${keyOnNewPage ? ' new-page' : ''}">
@@ -64,14 +80,26 @@ ${keyRows}
     .letter { color: #555; }
     .key { margin-top: 2rem; }
     .key table { border-collapse: collapse; width: 100%; }
-    .key th, .key td { border: 1px solid #999; padding: .3rem .5rem; text-align: center; }
+    .key th, .key td { border: 1px solid #999; padding: .35rem .5rem; text-align: center; }
+    .key td { font-size: 1.05rem; font-weight: 600; }
     .key .id { font-family: monospace; font-size: .8rem; direction: ltr; }
     .new-page { break-before: page; }
+    .cover { padding-top: 3rem; }
+    .cover + header { break-before: page; }
+    @media print { .cover { padding-top: 0; min-height: 90vh; } }
+    .cover h1 { font-size: 2rem; }
+    .cover .subject { color: #333; font-size: 1.1rem; }
+    .cover .instructions { margin: 1.5rem 0; color: #222; }
+    .cover .fields { list-style: none; padding: 0; }
+    .cover .fields li { margin: .8rem 0; }
+    .two-columns main { column-count: 2; column-gap: 2rem; }
+    .two-columns .question { break-inside: avoid; }
+    @media print { .two-columns main { column-count: 2; } }
     @media print { body { margin: 0; max-width: none; } }
   </style>
 </head>
-<body>
-  <header>
+<body class="${columns === 2 ? 'two-columns' : 'one-column'}">
+${coverBlock}  <header>
     <h1>${escapeHtml(title)}</h1>
     <p class="meta">${subject ? `${escapeHtml(subject)} · ` : ''}عدد الأسئلة: ${paper.questions.length} · بذرة الورقة: <span dir="ltr">${paper.seed}</span></p>
   </header>

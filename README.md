@@ -28,6 +28,8 @@ node bin/mcq-exam-paper.js bank.json --out exam.html --count 20 --seed "midterm-
 | `--seed` | any text; the same seed rebuilds the same paper |
 | `--subject` | keep one subject only |
 | `--title` | page title, printed at the top |
+| `--columns` | `2` for a two-column paper (default 1) |
+| `--cover` | add a cover page with the title, instructions and name/class/date lines |
 | `--no-key` | leave the answer key off (for handing out the paper) |
 
 As a library:
