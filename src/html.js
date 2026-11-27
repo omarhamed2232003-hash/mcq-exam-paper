@@ -12,6 +12,12 @@ const LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح'];
  * @param {object} paper from buildPaper
  * @param {object} options { title, subject, showKey, keyOnNewPage }
  */
+/** Arabic labels for the subject keys the banks use, so a paper is not half English. */
+const SUBJECT_LABELS = { physics: 'فيزياء', chemistry: 'كيمياء', biology: 'أحياء', math: 'رياضيات' };
+
+/** A subject key becomes its Arabic label; anything else is shown as given. */
+export const subjectLabel = (subject) => SUBJECT_LABELS[subject] ?? subject;
+
 export function renderPaper(paper, options = {}) {
   const {
     title = 'ورقة أسئلة',
@@ -38,7 +44,7 @@ ${options}
 
   const coverBlock = cover ? `  <section class="cover new-page">
     <h1>${escapeHtml(title)}</h1>
-    ${subject ? `<p class="subject">${escapeHtml(subject)}</p>` : ''}
+    ${subject ? `<p class="subject">${escapeHtml(subjectLabel(subject))}</p>` : ''}
     <p class="instructions">${escapeHtml(instructions)}</p>
     <ul class="fields">
       <li>الاسم: ..............................................</li>
@@ -101,7 +107,7 @@ ${keyRows}
 <body class="${columns === 2 ? 'two-columns' : 'one-column'}">
 ${coverBlock}  <header>
     <h1>${escapeHtml(title)}</h1>
-    <p class="meta">${subject ? `${escapeHtml(subject)} · ` : ''}عدد الأسئلة: ${paper.questions.length} · بذرة الورقة: <span dir="ltr">${paper.seed}</span></p>
+    <p class="meta">${subject ? `${escapeHtml(subjectLabel(subject))} · ` : ''}عدد الأسئلة: ${paper.questions.length} · بذرة الورقة: <span dir="ltr">${paper.seed}</span></p>
   </header>
   <main>
 ${questionBlocks}

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+- Fixed: `--subject physics` printed the raw key "physics" on the cover and in
+  the page header, so an Arabic paper was half English. Known subject keys now
+  print their Arabic label (فيزياء، كيمياء، أحياء، رياضيات) and an unknown value
+  is shown as given. `subjectLabel` is exported for the same mapping.
+- Verified visually: a 20-question physics paper built from the real bank and
+  printed to PDF, cover and two-column pages checked as images.
+- Tests 29/29.
 ## 0.4.5
 
 - README: a short "Part of a set" section naming the three sibling tools.

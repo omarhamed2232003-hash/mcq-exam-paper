@@ -54,6 +54,8 @@ const pool = filterQuestions(bank.questions, { subjects: ['physics'] });   // th
 const paper = buildPaper(bank, { count: 20, seed: 'midterm-1', filters: { subjects: ['physics'] } });
 const html = renderPaper(paper, { title: 'اختبار نصف الفصل', showKey: true });
 const key = answerKey(paper); // [{ number, id, answers: [1, 2] }]
+// subjectLabel turns a bank subject key into the Arabic label the paper prints:
+// subjectLabel('physics') === 'فيزياء'
 const csv = keyCsv(paper);    // "number,id,answers\n1,phy-1,1\n..."
 ```
 
