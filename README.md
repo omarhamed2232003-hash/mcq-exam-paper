@@ -47,9 +47,10 @@ node bin/mcq-exam-paper.js bank.json --out exam.html --count 20 --seed "midterm-
 As a library:
 
 ```js
-import { buildPaper, answerKey } from 'mcq-exam-paper';
+import { buildPaper, answerKey, filterQuestions } from 'mcq-exam-paper';
 import { renderPaper } from 'mcq-exam-paper/html';
 
+const pool = filterQuestions(bank.questions, { subjects: ['physics'] });   // the pool buildPaper would use
 const paper = buildPaper(bank, { count: 20, seed: 'midterm-1', filters: { subjects: ['physics'] } });
 const html = renderPaper(paper, { title: 'اختبار نصف الفصل', showKey: true });
 const key = answerKey(paper); // [{ number, id, answers: [1, 2] }]

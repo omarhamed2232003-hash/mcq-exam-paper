@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4
+
+- README documents `filterQuestions` in the library example, and
+  `test/readme-covers-api.test.js` fails if an export is missing from the README.
 ## 0.4.3
 
 - `test/docs-links.test.js`: every relative link in the documentation must point
