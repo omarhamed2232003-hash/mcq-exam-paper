@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- Tests 24/24: the CLI error paths (no arguments, missing `--out`, unreadable
+  bank, filters that match nothing) and the success line.
 ## 0.4.1
 
 - `--version` and `--help` on the CLI; `--help` exits 0.
