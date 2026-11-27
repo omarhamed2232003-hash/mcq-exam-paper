@@ -25,5 +25,5 @@
 
 - [ ] The printed output is checked visually once more on the release commit: cover page, two columns, key page, and one paper built from the real thanaweya bank.
 - [ ] The bidi and typesetting limits are in the release notes.
-- [ ] 13 tests pass, including the key-CSV test and the reproducibility-by-seed test.
+- [ ] `npm test` passes, including the key-CSV test and the reproducibility-by-seed test. The count in the CI log is the authority; do not write a number here.
 - [ ] The README's example command still produces a paper with the current CLI flags.
