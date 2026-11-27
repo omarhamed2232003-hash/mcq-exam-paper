@@ -31,6 +31,7 @@ node bin/mcq-exam-paper.js bank.json --out exam.html --count 20 --seed "midterm-
 | `--columns` | `2` for a two-column paper (default 1) |
 | `--cover` | add a cover page with the title, instructions and name/class/date lines |
 | `--no-key` | leave the answer key off (for handing out the paper) |
+| `--key-csv path.csv` | also write the key as CSV (`number,id,answers`) for a spreadsheet or a grader |
 
 As a library:
 
@@ -41,6 +42,7 @@ import { renderPaper } from 'mcq-exam-paper/html';
 const paper = buildPaper(bank, { count: 20, seed: 'midterm-1', filters: { subjects: ['physics'] } });
 const html = renderPaper(paper, { title: 'اختبار نصف الفصل', showKey: true });
 const key = answerKey(paper); // [{ number, id, answers: [1, 2] }]
+const csv = keyCsv(paper);    // "number,id,answers\n1,phy-1,1\n..."
 ```
 
 ## What the output looks like
@@ -62,6 +64,8 @@ The paper never carries the explanation: the key lists the answer letters and th
 ```bash
 npm test
 ```
+
+A multi-answer question lists all its correct options in one CSV cell, separated by a semicolon, so a spreadsheet keeps one row per question.
 
 Covers reproducibility by seed, that the key points at the same option text as the bank under shuffling, filter behaviour, count capping, and HTML escaping of question text.
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+- `--key-csv path.csv` writes the answer key as CSV (`number,id,answers`) from
+  the same build as the paper, so the key cannot drift from the questions.
+- `keyCsv(paper)` is exported for library use. A multi-answer question keeps all
+  its correct options in one cell, separated by a semicolon, so a spreadsheet
+  keeps one row per question instead of unnamed extra columns.
+- Tests: 13/13 (was 10), covering the header and one row per question, the
+  multi-answer cell, and the CLI writing the file.
 ## 0.2.1
 
 - Document the mixed Arabic/Latin direction limit in the README instead of

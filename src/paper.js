@@ -88,3 +88,22 @@ export function answerKey(paper) {
     answers: question.correct.map((index) => index + 1),
   }));
 }
+
+/**
+ * The answer key as CSV text, one row per question.
+ *
+ * Multi-answer questions list every correct option in the same cell, separated
+ * by a semicolon, so a spreadsheet keeps one row per question instead of
+ * spreading the answers over unnamed columns.
+ *
+ * @param {object} paper result of buildPaper
+ * @returns {string}
+ */
+export function keyCsv(paper) {
+  const rows = answerKey(paper).map((row) => [
+    row.number,
+    row.id,
+    row.answers.join(';'),
+  ]);
+  return ['number,id,answers', ...rows.map((row) => row.join(','))].join('\n') + '\n';
+}

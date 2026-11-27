@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync } from 'node:fs';
-import { buildPaper } from '../src/paper.js';
+import { buildPaper, keyCsv } from '../src/paper.js';
 import { renderPaper } from '../src/html.js';
 
-const usage = 'usage: mcq-exam-paper <bank.json> --out paper.html [--count 20] [--seed text] [--subject physics] [--title "..."] [--columns 2] [--cover] [--no-key]';
+const usage = 'usage: mcq-exam-paper <bank.json> --out paper.html [--count 20] [--seed text] [--subject physics] [--title "..."] [--columns 2] [--cover] [--no-key] [--key-csv key.csv]';
 
 const [, , file, ...rest] = process.argv;
 if (!file || file.startsWith('--')) {
@@ -52,4 +52,8 @@ const html = renderPaper(paper, {
 });
 
 writeFileSync(out, html);
+
+const keyPath = value('--key-csv');
+if (keyPath) writeFileSync(keyPath, keyCsv(paper));
 console.log(`wrote ${out}: ${paper.questions.length} questions, seed ${paper.seed}${paper.truncated ? ' (bank smaller than requested count)' : ''}`);
+if (keyPath) console.log(`wrote ${keyPath}: answer key for the same seed`);
