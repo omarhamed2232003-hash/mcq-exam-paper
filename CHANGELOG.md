@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- README consistency: an Install section, a License section, and a line saying
+  CI runs the suite on Node 20 and 22. No code change.
 ## 0.3.0
 
 - `--key-csv path.csv` writes the answer key as CSV (`number,id,answers`) from

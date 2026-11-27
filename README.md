@@ -4,6 +4,16 @@ Turn a multiple-choice question bank into a printable exam paper and answer key.
 
 It reads the bank format used by [thanaweya-mcq-kit](https://github.com/omarhamed2232003-hash/thanaweya-mcq-kit) (`questions[]` with `options`, `answerIndex` or `answerIndices`), and it does not depend on that package: the file is plain JSON, and this tool has its own selection code.
 
+## Install
+
+```bash
+git clone https://github.com/omarhamed2232003-hash/mcq-exam-paper.git
+cd mcq-exam-paper
+npm test
+```
+
+No dependencies, no build step. Node 20 or newer.
+
 ## Why a seed
 
 A paper is reproducible. The same bank, seed and options produce the same questions in the same order. That matters in practice:
@@ -69,4 +79,8 @@ A multi-answer question lists all its correct options in one CSV cell, separated
 
 Covers reproducibility by seed, that the key points at the same option text as the bank under shuffling, filter behaviour, count capping, and HTML escaping of question text.
 
-MIT licensed.
+CI runs the same suite on Node 20 and 22 (`.github/workflows/test.yml`).
+
+## License
+
+MIT. The code was written for this repository; it carries no copied question content and no personal data.
