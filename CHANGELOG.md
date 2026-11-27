@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3
+
+- `test/docs-links.test.js`: every relative link in the documentation must point
+  at a file that exists. Tests 25/25.
 ## 0.4.2
 
 - Tests 24/24: the CLI error paths (no arguments, missing `--out`, unreadable
