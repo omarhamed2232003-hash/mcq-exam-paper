@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.5
+
+- README: a short "Part of a set" section naming the three sibling tools.
 ## 0.4.4
 
 - README documents `filterQuestions` in the library example, and

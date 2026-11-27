@@ -83,6 +83,16 @@ Covers reproducibility by seed, that the key points at the same option text as t
 
 CI runs the same suite on Node 20 and 22 (`.github/workflows/test.yml`).
 
+## Part of a set
+
+Four small tools that share one question-bank format:
+
+- [thanaweya-mcq-kit](https://github.com/omarhamed2232003-hash/thanaweya-mcq-kit) — the engine and the sample bank.
+- [mcq-bank-lint](https://github.com/omarhamed2232003-hash/mcq-bank-lint) — audits each key against its own explanation; run it before printing.
+- [mcq-bank-diff](https://github.com/omarhamed2232003-hash/mcq-bank-diff) — what changed between two versions of a bank.
+
+`docs/PIPELINE.md` in the engine repository shows how they compose.
+
 ## License
 
 MIT. The code was written for this repository; it carries no copied question content and no personal data.
