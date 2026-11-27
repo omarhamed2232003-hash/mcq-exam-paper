@@ -5,6 +5,17 @@ import { renderPaper } from '../src/html.js';
 
 const usage = 'usage: mcq-exam-paper <bank.json> --out paper.html [--count 20] [--seed text] [--subject physics] [--title "..."] [--columns 2] [--cover] [--instructions "..."] [--no-key] [--key-csv key.csv]';
 
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+if (process.argv.includes('--version') || process.argv.includes('-v')) {
+  console.log(pkg.version);
+  process.exit(0);
+}
+
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  console.log(usage);
+  process.exit(0);
+}
+
 const [, , file, ...rest] = process.argv;
 if (!file || file.startsWith('--')) {
   console.error(usage);

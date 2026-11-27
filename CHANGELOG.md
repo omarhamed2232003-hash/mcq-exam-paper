@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+- `--version` and `--help` on the CLI; `--help` exits 0.
+- `CONTRIBUTING.md`: changing the output means opening the printed page, and
+  reproducibility by seed is not negotiable.
+- CI matrix now runs Node 20, 22 and 24. Tests 19/19.
 ## 0.4.0
 
 - `--instructions "..."` replaces the default cover-page instruction text, so a
