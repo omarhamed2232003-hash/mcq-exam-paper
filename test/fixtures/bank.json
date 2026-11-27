@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "language": "ar",
+  "direction": "rtl",
+  "title": "fixture",
+  "questions": [
+    {
+      "id": "phy-1",
+      "type": "single",
+      "subject": "physics",
+      "grade": "3",
+      "chapter": "units",
+      "difficulty": "easy",
+      "stem": "ما وحدة القوة؟",
+      "options": [
+        "النيوتن",
+        "الجول",
+        "الواط",
+        "الأمبير"
+      ],
+      "answerIndex": 0,
+      "explanation": "النيوتن."
+    },
+    {
+      "id": "phy-2",
+      "type": "single",
+      "subject": "physics",
+      "grade": "3",
+      "chapter": "units",
+      "difficulty": "medium",
+      "stem": "ما وحدة الشغل؟",
+      "options": [
+        "الجول",
+        "النيوتن",
+        "التسلا",
+        "الفولت"
+      ],
+      "answerIndex": 0,
+      "explanation": "الجول."
+    },
+    {
+      "id": "chem-1",
+      "type": "single",
+      "subject": "chemistry",
+      "grade": "3",
+      "chapter": "moles",
+      "difficulty": "easy",
+      "stem": "كم مولًا في 36 جرامًا من الماء؟",
+      "options": [
+        "2",
+        "1",
+        "18",
+        "36"
+      ],
+      "answerIndex": 0,
+      "explanation": "36 ÷ 18 = 2."
+    },
+    {
+      "id": "chem-2",
+      "type": "multi",
+      "subject": "chemistry",
+      "grade": "3",
+      "chapter": "kinetics",
+      "difficulty": "medium",
+      "stem": "أي مما يلي يزيد سرعة التفاعل؟",
+      "options": [
+        "رفع الحرارة",
+        "حفاز",
+        "تبريد",
+        "تخفيف"
+      ],
+      "answerIndices": [
+        0,
+        1
+      ],
+      "explanation": "رفع الحرارة والحفاز."
+    },
+    {
+      "id": "bio-1",
+      "type": "single",
+      "subject": "biology",
+      "grade": "3",
+      "chapter": "cell",
+      "difficulty": "easy",
+      "stem": "ما مصنع الطاقة؟",
+      "options": [
+        "الميتوكوندريا",
+        "النواة",
+        "الفجوة",
+        "الجدار"
+      ],
+      "answerIndex": 0,
+      "explanation": "الميتوكوندريا."
+    },
+    {
+      "id": "bio-2",
+      "type": "single",
+      "subject": "biology",
+      "grade": "3",
+      "chapter": "cell",
+      "difficulty": "medium",
+      "stem": "ما الذي يوجد في الخلية النباتية فقط؟",
+      "options": [
+        "الجدار الخلوي",
+        "الميتوكوندريا",
+        "الرايبوسوم",
+        "الغشاء"
+      ],
+      "answerIndex": 0,
+      "explanation": "الجدار الخلوي."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "mcq-exam-paper",
+  "version": "0.1.0",
+  "description": "Turn a multiple-choice question bank into a printable exam paper and answer key, deterministically from a seed. Zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "main": "src/paper.js",
+  "exports": {
+    ".": "./src/paper.js",
+    "./html": "./src/html.js"
+  },
+  "files": ["src", "bin", "README.md", "LICENSE"],
+  "bin": {
+    "mcq-exam-paper": "bin/mcq-exam-paper.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": ["mcq", "exam", "printable", "answer-key", "arabic", "rtl", "zero-dependencies"],
+  "engines": {
+    "node": ">=18"
+  }
+}

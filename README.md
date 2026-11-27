@@ -1,0 +1,65 @@
+# mcq-exam-paper
+
+Turn a multiple-choice question bank into a printable exam paper and answer key. Zero dependencies, one HTML file out.
+
+It reads the bank format used by [thanaweya-mcq-kit](https://github.com/omarhamed2232003-hash/thanaweya-mcq-kit) (`questions[]` with `options`, `answerIndex` or `answerIndices`), and it does not depend on that package: the file is plain JSON, and this tool has its own selection code.
+
+## Why a seed
+
+A paper is reproducible. The same bank, seed and options produce the same questions in the same order. That matters in practice:
+
+- a lost paper can be regenerated exactly;
+- two teachers can print the same exam from the same seed;
+- a student cannot claim the paper changed after they saw it;
+- the answer key always matches the paper it was generated with, because both come from one build.
+
+The seed is printed on the paper, so any copy can be traced back to its build.
+
+## Use
+
+```bash
+node bin/mcq-exam-paper.js bank.json --out exam.html --count 20 --seed "midterm-1" --title "اختبار نصف الفصل" --subject physics
+```
+
+| Flag | Meaning |
+|---|---|
+| `--out` | where to write the HTML (required) |
+| `--count` | how many questions (default 20; capped by the bank, and the CLI says when it was capped) |
+| `--seed` | any text; the same seed rebuilds the same paper |
+| `--subject` | keep one subject only |
+| `--title` | page title, printed at the top |
+| `--no-key` | leave the answer key off (for handing out the paper) |
+
+As a library:
+
+```js
+import { buildPaper, answerKey } from 'mcq-exam-paper';
+import { renderPaper } from 'mcq-exam-paper/html';
+
+const paper = buildPaper(bank, { count: 20, seed: 'midterm-1', filters: { subjects: ['physics'] } });
+const html = renderPaper(paper, { title: 'اختبار نصف الفصل', showKey: true });
+const key = answerKey(paper); // [{ number, id, answers: [1, 2] }]
+```
+
+## What the output looks like
+
+One self-contained HTML file, `dir="rtl"`, with print CSS: questions in order, options lettered أ ب ج د, the answer key in a table at the end, and the key starting on a new page when printed. Open it in a browser and print to PDF, or hand the file to a student. No fonts, scripts or network requests are included.
+
+The paper never carries the explanation: the key lists the answer letters and the question id, so the id can be looked up in the bank. Explanations belong on the teacher's copy.
+
+## Limits
+
+- It selects by a seeded shuffle. It does not balance difficulty, guarantee topic coverage, or avoid the same question appearing in two papers built with different seeds. If you need a blueprint, that is a different tool.
+- Print layout is CSS, not a typesetting engine. Check the printed page for your own font and margins before handing it out; a long stem can still split across a page boundary in some browsers.
+- It does not check whether an answer is correct. Run `mcq-bank-lint` on the bank first, or use the bank's own tests.
+- No student data, no scores, no storage. This makes a paper; grading is the engine's job, not this tool's.
+
+## Tests
+
+```bash
+npm test
+```
+
+Covers reproducibility by seed, that the key points at the same option text as the bank under shuffling, filter behaviour, count capping, and HTML escaping of question text.
+
+MIT licensed.
