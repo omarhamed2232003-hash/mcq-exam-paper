@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Document the mixed Arabic/Latin direction limit in the README instead of
+  shipping a heuristic that reordered some stems. Unicode isolate marks in the
+  bank text pass through for authors who need them.
 ## 0.2.0
 
 - Add an optional cover page (`--cover`): title, subject, instructions and

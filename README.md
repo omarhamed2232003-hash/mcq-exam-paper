@@ -52,6 +52,7 @@ The paper never carries the explanation: the key lists the answer letters and th
 ## Limits
 
 - It selects by a seeded shuffle. It does not balance difficulty, guarantee topic coverage, or avoid the same question appearing in two papers built with different seeds. If you need a blueprint, that is a different tool.
+- Mixed Arabic and Latin inside one stem (for example "(g = 10 م/ث²)") can reorder on the printed page: the parentheses and the "=" are direction-neutral, so the browser may move them. Keep a formula in its own option, or wrap it in Unicode isolate marks (U+2066 … U+2069) in the bank text; those characters pass straight through to the page. I tried a heuristic that isolated Latin runs automatically and dropped it: it made some stems worse, so the tool does not pretend to solve bidi for you.
 - Print layout is CSS, not a typesetting engine. Check the printed page for your own font and margins before handing it out; a long stem can still split across a page boundary in some browsers.
 - It does not check whether an answer is correct. Run `mcq-bank-lint` on the bank first, or use the bank's own tests.
 - No student data, no scores, no storage. This makes a paper; grading is the engine's job, not this tool's.
