@@ -1,6 +1,6 @@
 {
   "name": "mcq-exam-paper",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Turn a multiple-choice question bank into a printable exam paper and answer key, deterministically from a seed. Zero dependencies.",
   "type": "module",
   "license": "MIT",

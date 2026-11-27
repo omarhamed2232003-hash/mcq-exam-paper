@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { buildPaper, keyCsv } from '../src/paper.js';
 import { renderPaper } from '../src/html.js';
 
-const usage = 'usage: mcq-exam-paper <bank.json> --out paper.html [--count 20] [--seed text] [--subject physics] [--title "..."] [--columns 2] [--cover] [--no-key] [--key-csv key.csv]';
+const usage = 'usage: mcq-exam-paper <bank.json> --out paper.html [--count 20] [--seed text] [--subject physics] [--title "..."] [--columns 2] [--cover] [--instructions "..."] [--no-key] [--key-csv key.csv]';
 
 const [, , file, ...rest] = process.argv;
 if (!file || file.startsWith('--')) {
@@ -49,6 +49,7 @@ const html = renderPaper(paper, {
   showKey: !rest.includes('--no-key'),
   columns: Number(value('--columns') ?? 1) === 2 ? 2 : 1,
   cover: rest.includes('--cover'),
+  ...(value('--instructions') === undefined ? {} : { instructions: value('--instructions') }),
 });
 
 writeFileSync(out, html);

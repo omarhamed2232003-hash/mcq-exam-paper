@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- `--instructions "..."` replaces the default cover-page instruction text, so a
+  paper can carry its own rules without editing the HTML afterwards. The text is
+  escaped like every other field.
+- Tests 17/17: the custom text, the escaping, the CLI flag and the default.
 ## 0.3.2
 
 - `RELEASE_CHECKLIST.md`: what has to happen before the first tag, split into
