@@ -87,6 +87,10 @@ Covers reproducibility by seed, that the key points at the same option text as t
 
 CI runs the same suite on Node 20 and 22 (`.github/workflows/test.yml`).
 
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md). A layout or selection change needs a test that would fail if the paper stopped being reproducible from the same seed, since that is the one promise this tool makes.
+
 ## Part of a set
 
 Four small tools that share one question-bank format:
