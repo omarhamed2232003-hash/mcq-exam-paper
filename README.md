@@ -1,5 +1,7 @@
 # mcq-exam-paper
 
+**Where this stands:** [STATUS.md](STATUS.md) — what is verified, who reviewed it, and what is not verified yet.
+
 Turn a multiple-choice question bank into a printable exam paper and answer key. Zero dependencies, one HTML file out.
 
 It reads the bank format used by [thanaweya-mcq-kit](https://github.com/omarhamed2232003-hash/thanaweya-mcq-kit) (`questions[]` with `options`, `answerIndex` or `answerIndices`), and it does not depend on that package: the file is plain JSON, and this tool has its own selection code.
