@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.4
+
+- README's library example did not run as written: it used `keyCsv` and
+  `subjectLabel` without importing them and referenced an undefined `bank`. Fixed
+  and executed against the test fixture — pool, paper, html, key, csv and label
+  all produce output.
+
 ## 0.5.3
 
 - README completed for a reviewer who has never seen the repository: a link to

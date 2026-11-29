@@ -49,16 +49,18 @@ node bin/mcq-exam-paper.js bank.json --out exam.html --count 20 --seed "midterm-
 As a library:
 
 ```js
-import { buildPaper, answerKey, filterQuestions } from 'mcq-exam-paper';
-import { renderPaper } from 'mcq-exam-paper/html';
+import { readFileSync } from 'node:fs';
+import { buildPaper, answerKey, filterQuestions, keyCsv } from 'mcq-exam-paper';
+import { renderPaper, subjectLabel } from 'mcq-exam-paper/html';
+
+const bank = JSON.parse(readFileSync('bank.json', 'utf8'));
 
 const pool = filterQuestions(bank.questions, { subjects: ['physics'] });   // the pool buildPaper would use
 const paper = buildPaper(bank, { count: 20, seed: 'midterm-1', filters: { subjects: ['physics'] } });
 const html = renderPaper(paper, { title: 'اختبار نصف الفصل', showKey: true });
 const key = answerKey(paper); // [{ number, id, answers: [1, 2] }]
-// subjectLabel turns a bank subject key into the Arabic label the paper prints:
-// subjectLabel('physics') === 'فيزياء'
 const csv = keyCsv(paper);    // "number,id,answers\n1,phy-1,1\n..."
+subjectLabel('physics');      // 'فيزياء', the label the paper prints
 ```
 
 ## What the output looks like
